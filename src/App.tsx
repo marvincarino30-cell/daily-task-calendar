@@ -142,99 +142,51 @@ function App() {
         <p>Manage your daily tasks and schedule.</p>
       </header>
 
-      <section className="country-layout" aria-label="Country clocks and holidays">
-        <div className="country-row philippines-row">
-          <section className="card holiday-side" aria-labelledby="philippines-holidays-heading">
-            <h2 id="philippines-holidays-heading">🇵🇭 Philippines Holidays 2027</h2>
-            <ul className="holiday-list">
-              {philippinesHolidays.map((holiday) => (
-                <li key={holiday.date + holiday.name}>
-                  <div>
-                    <strong>{holiday.name}</strong>
-                    <span>{formatHolidayDate(holiday.date)}</span>
-                  </div>
-                  <small className={holiday.category === 'Regular holiday' ? 'holiday-type regular' : holiday.category === 'Special working day' ? 'holiday-type working' : 'holiday-type'}>
-                    {holiday.category}
-                  </small>
-                </li>
-              ))}
-            </ul>
-            <p className="holiday-note">
-              Eid'l Fitr and Eid'l Adha are not included yet; their dates will be added after separate government proclamations.
-            </p>
-            <a href="https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html" target="_blank" rel="noreferrer">
-              Philippine Proclamation No. 1427
-            </a>
-          </section>
-
-          <div className="clock-card">
-            <p className="clock-location">Philippines</p>
-            <h2>Manila</h2>
-            <p className="clock-time">
-              {new Intl.DateTimeFormat('en-PH', {
-                timeZone: 'Asia/Manila',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: true,
-              }).format(currentTime)}
-            </p>
-            <p className="clock-date">
-              {new Intl.DateTimeFormat('en-PH', {
-                timeZone: 'Asia/Manila',
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              }).format(currentTime)}
-            </p>
-          </div>
+      <section className="clock-grid" aria-label="World clocks">
+        <div className="clock-card">
+          <p className="clock-location">Philippines</p>
+          <h2>Manila</h2>
+          <p className="clock-time">
+            {new Intl.DateTimeFormat('en-PH', {
+              timeZone: 'Asia/Manila',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: true,
+            }).format(currentTime)}
+          </p>
+          <p className="clock-date">
+            {new Intl.DateTimeFormat('en-PH', {
+              timeZone: 'Asia/Manila',
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            }).format(currentTime)}
+          </p>
         </div>
 
-        <div className="country-row united-states-row">
-          <div className="clock-card">
-            <p className="clock-location">United States</p>
-            <h2>Cincinnati, Ohio</h2>
-            <p className="clock-time">
-              {new Intl.DateTimeFormat('en-US', {
-                timeZone: 'America/New_York',
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit',
-                hour12: true,
-              }).format(currentTime)}
-            </p>
-            <p className="clock-date">
-              {new Intl.DateTimeFormat('en-US', {
-                timeZone: 'America/New_York',
-                weekday: 'long',
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric',
-              }).format(currentTime)}
-            </p>
-          </div>
-
-          <section className="card holiday-side" aria-labelledby="us-holidays-heading">
-            <h2 id="us-holidays-heading">🇺🇸 United States Holidays 2027</h2>
-            <ul className="holiday-list">
-              {unitedStatesHolidays.map((holiday) => (
-                <li key={holiday.date + holiday.name}>
-                  <div>
-                    <strong>{holiday.name}</strong>
-                    <span>{formatHolidayDate(holiday.date)}</span>
-                  </div>
-                  <small className="holiday-type">{holiday.category}</small>
-                </li>
-              ))}
-            </ul>
-            <p className="holiday-note">
-              Dates shown follow the U.S. federal employee holiday schedule. State and employer holidays may differ.
-            </p>
-            <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noreferrer">
-              U.S. Office of Personnel Management holiday schedule
-            </a>
-          </section>
+        <div className="clock-card">
+          <p className="clock-location">United States</p>
+          <h2>Cincinnati, Ohio</h2>
+          <p className="clock-time">
+            {new Intl.DateTimeFormat('en-US', {
+              timeZone: 'America/New_York',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: true,
+            }).format(currentTime)}
+          </p>
+          <p className="clock-date">
+            {new Intl.DateTimeFormat('en-US', {
+              timeZone: 'America/New_York',
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            }).format(currentTime)}
+          </p>
         </div>
       </section>
 
@@ -337,6 +289,58 @@ function App() {
         </section>
       </main>
 
+      <section className="card holidays-card" aria-labelledby="holidays-heading">
+        <h2 id="holidays-heading">2027 Public Holidays</h2>
+        <p className="holidays-intro">
+          Official Philippine holidays and United States federal holidays for planning your year.
+        </p>
+
+        <div className="holiday-columns">
+          <div className="holiday-country">
+            <h3>🇵🇭 Philippines</h3>
+            <ul className="holiday-list">
+              {philippinesHolidays.map((holiday) => (
+                <li key={holiday.date + holiday.name}>
+                  <div>
+                    <strong>{holiday.name}</strong>
+                    <span>{formatHolidayDate(holiday.date)}</span>
+                  </div>
+                  <small className={holiday.category === 'Regular holiday' ? 'holiday-type regular' : holiday.category === 'Special working day' ? 'holiday-type working' : 'holiday-type'}>
+                    {holiday.category}
+                  </small>
+                </li>
+              ))}
+            </ul>
+            <p className="holiday-note">
+              Eid'l Fitr and Eid'l Adha are not included yet; their dates will be added after separate government proclamations.
+            </p>
+            <a href="https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html" target="_blank" rel="noreferrer">
+              Philippine Proclamation No. 1427
+            </a>
+          </div>
+
+          <div className="holiday-country">
+            <h3>🇺🇸 United States</h3>
+            <ul className="holiday-list">
+              {unitedStatesHolidays.map((holiday) => (
+                <li key={holiday.date + holiday.name}>
+                  <div>
+                    <strong>{holiday.name}</strong>
+                    <span>{formatHolidayDate(holiday.date)}</span>
+                  </div>
+                  <small className="holiday-type">{holiday.category}</small>
+                </li>
+              ))}
+            </ul>
+            <p className="holiday-note">
+              Dates shown follow the U.S. federal employee holiday schedule. State and employer holidays may differ.
+            </p>
+            <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noreferrer">
+              U.S. Office of Personnel Management holiday schedule
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
