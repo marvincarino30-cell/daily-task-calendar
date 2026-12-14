@@ -23,6 +23,57 @@ function getDateKey(date: Date) {
   return `${year}-${month}-${day}`
 }
 
+type Holiday = {
+  date: string
+  name: string
+  category: string
+}
+
+const philippinesHolidays: Holiday[] = [
+  { date: '2027-01-01', name: "New Year's Day", category: 'Regular holiday' },
+  { date: '2027-02-06', name: 'Chinese New Year', category: 'Special non-working day' },
+  { date: '2027-02-25', name: 'EDSA People Power Revolution Anniversary', category: 'Special working day' },
+  { date: '2027-03-25', name: 'Maundy Thursday', category: 'Regular holiday' },
+  { date: '2027-03-26', name: 'Good Friday', category: 'Regular holiday' },
+  { date: '2027-03-27', name: 'Black Saturday', category: 'Special non-working day' },
+  { date: '2027-04-09', name: 'Araw ng Kagitingan', category: 'Regular holiday' },
+  { date: '2027-05-01', name: 'Labor Day', category: 'Regular holiday' },
+  { date: '2027-06-12', name: 'Independence Day', category: 'Regular holiday' },
+  { date: '2027-08-21', name: 'Ninoy Aquino Day', category: 'Special non-working day' },
+  { date: '2027-08-30', name: 'National Heroes Day', category: 'Regular holiday' },
+  { date: '2027-11-01', name: "All Saints' Day", category: 'Special non-working day' },
+  { date: '2027-11-02', name: "All Souls' Day", category: 'Special non-working day' },
+  { date: '2027-11-30', name: 'Bonifacio Day', category: 'Regular holiday' },
+  { date: '2027-12-08', name: 'Feast of the Immaculate Conception of Mary', category: 'Special non-working day' },
+  { date: '2027-12-24', name: 'Christmas Eve', category: 'Special non-working day' },
+  { date: '2027-12-25', name: 'Christmas Day', category: 'Regular holiday' },
+  { date: '2027-12-30', name: 'Rizal Day', category: 'Regular holiday' },
+  { date: '2027-12-31', name: 'Last Day of the Year', category: 'Special non-working day' },
+]
+
+const unitedStatesHolidays: Holiday[] = [
+  { date: '2027-01-01', name: "New Year's Day", category: 'Federal holiday' },
+  { date: '2027-01-18', name: 'Birthday of Martin Luther King, Jr.', category: 'Federal holiday' },
+  { date: '2027-02-15', name: "Washington's Birthday (Presidents Day)", category: 'Federal holiday' },
+  { date: '2027-05-31', name: 'Memorial Day', category: 'Federal holiday' },
+  { date: '2027-06-18', name: 'Juneteenth National Independence Day (observed)', category: 'Federal holiday' },
+  { date: '2027-07-05', name: 'Independence Day (observed)', category: 'Federal holiday' },
+  { date: '2027-09-06', name: 'Labor Day', category: 'Federal holiday' },
+  { date: '2027-10-11', name: 'Columbus Day', category: 'Federal holiday' },
+  { date: '2027-11-11', name: 'Veterans Day', category: 'Federal holiday' },
+  { date: '2027-11-25', name: 'Thanksgiving Day', category: 'Federal holiday' },
+  { date: '2027-12-24', name: 'Christmas Day (observed)', category: 'Federal holiday' },
+]
+
+function formatHolidayDate(date: string) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', {
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+  })
+}
+
 function App() {
   const [tasks, setTasks] = useState<Task[]>(() => {
     return JSON.parse(localStorage.getItem('dailyTasks') || '[]')
@@ -237,6 +288,59 @@ function App() {
           )}
         </section>
       </main>
+
+      <section className="card holidays-card" aria-labelledby="holidays-heading">
+        <h2 id="holidays-heading">2027 Public Holidays</h2>
+        <p className="holidays-intro">
+          Official Philippine holidays and United States federal holidays for planning your year.
+        </p>
+
+        <div className="holiday-columns">
+          <div className="holiday-country">
+            <h3>🇵🇭 Philippines</h3>
+            <ul className="holiday-list">
+              {philippinesHolidays.map((holiday) => (
+                <li key={holiday.date + holiday.name}>
+                  <div>
+                    <strong>{holiday.name}</strong>
+                    <span>{formatHolidayDate(holiday.date)}</span>
+                  </div>
+                  <small className={holiday.category === 'Regular holiday' ? 'holiday-type regular' : holiday.category === 'Special working day' ? 'holiday-type working' : 'holiday-type'}>
+                    {holiday.category}
+                  </small>
+                </li>
+              ))}
+            </ul>
+            <p className="holiday-note">
+              Eid'l Fitr and Eid'l Adha are not included yet; their dates will be added after separate government proclamations.
+            </p>
+            <a href="https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html" target="_blank" rel="noreferrer">
+              Philippine Proclamation No. 1427
+            </a>
+          </div>
+
+          <div className="holiday-country">
+            <h3>🇺🇸 United States</h3>
+            <ul className="holiday-list">
+              {unitedStatesHolidays.map((holiday) => (
+                <li key={holiday.date + holiday.name}>
+                  <div>
+                    <strong>{holiday.name}</strong>
+                    <span>{formatHolidayDate(holiday.date)}</span>
+                  </div>
+                  <small className="holiday-type">{holiday.category}</small>
+                </li>
+              ))}
+            </ul>
+            <p className="holiday-note">
+              Dates shown follow the U.S. federal employee holiday schedule. State and employer holidays may differ.
+            </p>
+            <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noreferrer">
+              U.S. Office of Personnel Management holiday schedule
+            </a>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }
