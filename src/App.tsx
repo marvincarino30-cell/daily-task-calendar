@@ -35,6 +35,12 @@ function App() {
   const [newTask, setNewTask] = useState('')
   const [newEvent, setNewEvent] = useState('')
   const [selectedDate, setSelectedDate] = useState(new Date())
+  const [currentTime, setCurrentTime] = useState(new Date())
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setCurrentTime(new Date()), 1000)
+    return () => window.clearInterval(timer)
+  }, [])
 
   const date = getDateKey(selectedDate)
 
@@ -84,6 +90,54 @@ function App() {
         <h1>Marvin Cariño Schedule</h1>
         <p>Manage your daily tasks and schedule.</p>
       </header>
+
+      <section className="clock-grid" aria-label="World clocks">
+        <div className="clock-card">
+          <p className="clock-location">Philippines</p>
+          <h2>Manila</h2>
+          <p className="clock-time">
+            {new Intl.DateTimeFormat('en-PH', {
+              timeZone: 'Asia/Manila',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: true,
+            }).format(currentTime)}
+          </p>
+          <p className="clock-date">
+            {new Intl.DateTimeFormat('en-PH', {
+              timeZone: 'Asia/Manila',
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            }).format(currentTime)}
+          </p>
+        </div>
+
+        <div className="clock-card">
+          <p className="clock-location">United States</p>
+          <h2>Cincinnati, Ohio</h2>
+          <p className="clock-time">
+            {new Intl.DateTimeFormat('en-US', {
+              timeZone: 'America/New_York',
+              hour: '2-digit',
+              minute: '2-digit',
+              second: '2-digit',
+              hour12: true,
+            }).format(currentTime)}
+          </p>
+          <p className="clock-date">
+            {new Intl.DateTimeFormat('en-US', {
+              timeZone: 'America/New_York',
+              weekday: 'long',
+              year: 'numeric',
+              month: 'long',
+              day: 'numeric',
+            }).format(currentTime)}
+          </p>
+        </div>
+      </section>
 
       <main className="dashboard">
         <section className="card">
