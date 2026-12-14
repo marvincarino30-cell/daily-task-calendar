@@ -330,3 +330,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Country holiday lists sit beside their matching live clocks. */
+.country-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.country-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.holiday-side {
+  min-width: 0;
+}
+
+.holiday-side h2 {
+  margin-bottom: 16px;
+}
+
+@media (max-width: 768px) {
+  .country-row {
+    grid-template-columns: 1fr;
+  }
+}
