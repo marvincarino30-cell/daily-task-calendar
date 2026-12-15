@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
 import 'react-calendar/dist/Calendar.css'
 import './App.css'
@@ -87,6 +87,14 @@ function App() {
   const [newEvent, setNewEvent] = useState('')
   const [selectedDate, setSelectedDate] = useState(new Date())
   const [currentTime, setCurrentTime] = useState(new Date())
+  const [alarmTime, setAlarmTime] = useState(() => localStorage.getItem('dailyAlarmTime') || '07:00')
+  const [alarmEnabled, setAlarmEnabled] = useState(() => localStorage.getItem('dailyAlarmEnabled') === 'true')
+  const [alarmRinging, setAlarmRinging] = useState(false)
+  const [photoOfDay, setPhotoOfDay] = useState(() => localStorage.getItem('photoOfDay') || '')
+  const photoInputRef = useRef<HTMLInputElement>(null)
+  const audioContextRef = useRef<AudioContext | null>(null)
+  const soundIntervalRef = useRef<number | null>(null)
+  const lastAlarmKeyRef = useRef('')
 
   useEffect(() => {
     const timer = window.setInterval(() => setCurrentTime(new Date()), 1000)
@@ -94,6 +102,90 @@ function App() {
   }, [])
 
   const date = getDateKey(selectedDate)
+
+  useEffect(() => {
+    localStorage.setItem('dailyAlarmTime', alarmTime)
+  }, [alarmTime])
+
+  useEffect(() => {
+    localStorage.setItem('dailyAlarmEnabled', String(alarmEnabled))
+  }, [alarmEnabled])
+
+  function playAlarmTone() {
+    const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+    if (!AudioContextClass) return
+    const context = audioContextRef.current || new AudioContextClass()
+    audioContextRef.current = context
+    if (context.state === 'suspended') void context.resume()
+    const oscillator = context.createOscillator()
+    const gain = context.createGain()
+    oscillator.type = 'sine'
+    oscillator.frequency.value = 880
+    gain.gain.setValueAtTime(0.0001, context.currentTime)
+    gain.gain.exponentialRampToValueAtTime(0.22, context.currentTime + 0.03)
+    gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 0.42)
+    oscillator.connect(gain)
+    gain.connect(context.destination)
+    oscillator.start()
+    oscillator.stop(context.currentTime + 0.45)
+  }
+
+  function stopAlarm() {
+    setAlarmRinging(false)
+    if (soundIntervalRef.current !== null) {
+      window.clearInterval(soundIntervalRef.current)
+      soundIntervalRef.current = null
+    }
+  }
+
+  function startAlarm() {
+    setAlarmRinging(true)
+    playAlarmTone()
+    if (soundIntervalRef.current !== null) window.clearInterval(soundIntervalRef.current)
+    soundIntervalRef.current = window.setInterval(playAlarmTone, 900)
+  }
+
+  useEffect(() => {
+    const checkAlarm = () => {
+      if (!alarmEnabled || alarmRinging) return
+      const now = new Date()
+      const today = getDateKey(now)
+      const currentHourMinute = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+      const alarmKey = `${today}-${alarmTime}`
+      if (currentHourMinute === alarmTime && lastAlarmKeyRef.current !== alarmKey) {
+        lastAlarmKeyRef.current = alarmKey
+        startAlarm()
+      }
+    }
+    checkAlarm()
+    const timer = window.setInterval(checkAlarm, 1000)
+    return () => window.clearInterval(timer)
+  }, [alarmEnabled, alarmRinging, alarmTime])
+
+  useEffect(() => () => {
+    if (soundIntervalRef.current !== null) window.clearInterval(soundIntervalRef.current)
+    if (audioContextRef.current) void audioContextRef.current.close()
+  }, [])
+
+  async function handlePhotoUpload(file?: File) {
+    if (!file || !file.type.startsWith('image/')) return
+    try {
+      const bitmap = await createImageBitmap(file)
+      const scale = Math.min(1, 1200 / bitmap.width, 900 / bitmap.height)
+      const canvas = document.createElement('canvas')
+      canvas.width = Math.round(bitmap.width * scale)
+      canvas.height = Math.round(bitmap.height * scale)
+      const context = canvas.getContext('2d')
+      if (!context) return
+      context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+      bitmap.close()
+      const resizedPhoto = canvas.toDataURL('image/jpeg', 0.78)
+      localStorage.setItem('photoOfDay', resizedPhoto)
+      setPhotoOfDay(resizedPhoto)
+    } catch {
+      window.alert('This image could not be loaded. Please choose another image.')
+    }
+  }
 
   useEffect(() => {
     localStorage.setItem('dailyTasks', JSON.stringify(tasks))
@@ -138,8 +230,31 @@ function App() {
   return (
     <div className="app">
       <header className="app-header">
-        <h1>Marvin Cariño Schedule</h1>
-        <p>Manage your daily tasks and schedule.</p>
+        <div className="header-copy">
+          <h1>Marvin Cariño Schedule</h1>
+          <p>Manage your daily tasks and schedule.</p>
+        </div>
+        <section className="photo-card" aria-label="Photo of the Day">
+          <h2>Photo of the Day</h2>
+          {photoOfDay ? (
+            <img className="photo-preview" src={photoOfDay} alt="Your selected photo of the day" />
+          ) : (
+            <div className="photo-placeholder">Choose a photo to display here.</div>
+          )}
+          <input
+            ref={photoInputRef}
+            className="visually-hidden"
+            type="file"
+            accept="image/*"
+            onChange={(event) => {
+              void handlePhotoUpload(event.target.files?.[0])
+              event.currentTarget.value = ''
+            }}
+          />
+          <button className="photo-button" onClick={() => photoInputRef.current?.click()}>
+            {photoOfDay ? 'Change Photo' : 'Upload Photo'}
+          </button>
+        </section>
       </header>
 
       <section className="clock-grid" aria-label="World clocks">
@@ -191,6 +306,38 @@ function App() {
       </section>
 
       <main className="dashboard">
+        <section className="card alarm-card">
+          <h2>Alarm Clock</h2>
+          <label className="alarm-time-label" htmlFor="alarm-time">Set alarm time</label>
+          <input
+            id="alarm-time"
+            className="alarm-time-input"
+            type="time"
+            value={alarmTime}
+            onChange={(event) => setAlarmTime(event.target.value)}
+          />
+          <div className="alarm-controls">
+            <button onClick={() => {
+              if (!alarmEnabled) {
+                const AudioContextClass = window.AudioContext || (window as typeof window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
+                if (AudioContextClass) {
+                  audioContextRef.current = audioContextRef.current || new AudioContextClass()
+                  if (audioContextRef.current.state === 'suspended') void audioContextRef.current.resume()
+                }
+              }
+              setAlarmEnabled(!alarmEnabled)
+              if (alarmEnabled) stopAlarm()
+            }}>
+              {alarmEnabled ? 'Turn Alarm Off' : 'Turn Alarm On'}
+            </button>
+            {alarmRinging && <button className="dismiss-alarm" onClick={stopAlarm}>Stop Alarm</button>}
+          </div>
+          <p className="alarm-status" role="status">
+            {alarmRinging ? 'Alarm is ringing! Dismiss to stop the sound.' : alarmEnabled ? `Alarm is on for ${alarmTime}.` : 'Alarm is off.'}
+          </p>
+          <p className="alarm-help">Uses your device's local time. Keep this website open and your device awake for the alarm to sound.</p>
+        </section>
+
         <section className="card">
           <h2>My Daily Tasks</h2>
 
@@ -290,7 +437,7 @@ function App() {
       </main>
 
       <section className="card holidays-card" aria-labelledby="holidays-heading">
-        <h2 id="holidays-heading">2027 Public Holidays</h2>
+        <h2 id="holidays-heading" className="holidays-section-heading">2027 Public Holidays</h2>
         <p className="holidays-intro">
           Official Philippine holidays and United States federal holidays for planning your year.
         </p>
