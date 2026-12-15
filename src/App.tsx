@@ -233,7 +233,6 @@ function App() {
         <div className="header-copy">
           <h1>Marvin Cariño Schedule</h1>
           <p>Manage your daily tasks and schedule.</p>
-          <h2 className="page-holidays-title">2027 Public Holidays</h2>
         </div>
         <section className="photo-card" aria-label="Photo of the Day">
           <h2>Photo of the Day</h2>
