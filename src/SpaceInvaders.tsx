@@ -33,7 +33,6 @@ export default function SpaceInvaders() {
     const canvas = canvasRef.current
     const ctx = canvas?.getContext('2d')
     if (!canvas || !ctx) return
-    let frame = 0
     let animation = 0
     let lastTime = 0
     const game = gameRef.current
@@ -143,7 +142,6 @@ export default function SpaceInvaders() {
         setStatus('over')
         return
       }
-      frame++
       animation = window.requestAnimationFrame(draw)
     }
     animation = window.requestAnimationFrame(draw)
