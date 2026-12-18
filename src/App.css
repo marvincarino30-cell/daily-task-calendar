@@ -481,7 +481,3 @@ body{margin:0;background:#f4f7fb}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
 @media(max-width:900px){.dashboard{grid-template-columns:1fr}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.app{padding:14px 12px 36px}.app-header{padding:19px 16px;border-radius:16px}.clock-grid{grid-template-columns:1fr;gap:12px}.clock-card{padding:20px 16px}.card,.productivity-overview{padding:18px;border-radius:15px}.overview-heading{align-items:flex-start;flex-direction:column}.overview-stats{gap:8px}.overview-stats div{padding:11px}.upcoming-holiday{align-items:flex-start;padding:13px}.upcoming-holiday>b{font-size:16px}.holiday-columns{grid-template-columns:1fr}.notes-list li{align-items:flex-start;flex-direction:column}.note-actions{align-self:flex-end}.task-entry-row{flex-wrap:wrap}.task-entry-row input{flex:1 1 100%}.task-entry-row select{flex:1}.task-entry-row button{flex:1}.focus-timer{grid-template-columns:1fr}.focus-timer select{width:100%}}
-
-
-/* Entertainment & Communication side panel */
-.dashboard-with-entertainment{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,.82fr);gap:18px;align-items:start}.dashboard-with-entertainment>.dashboard{min-width:0}@media(max-width:1100px){.dashboard-with-entertainment{grid-template-columns:1fr;gap:0}}@media(max-width:760px){.dashboard-with-entertainment{display:flex;flex-direction:column;gap:0}.dashboard-with-entertainment>.dashboard{width:100%}}
