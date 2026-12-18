@@ -61,7 +61,7 @@ function PlayerCard({ kind }: { kind: PlayerKind }) {
     }
     setError('')
     setEmbedUrl(result)
-    try { localStorage.setItem(key, input.trim()) } catch { /* Storage is optional. */ }
+    try { localStorage.setItem(key, result) } catch { /* Storage is optional. */ }
   }
 
   return <section className={`entertainment-app-card ${brand}-card`} aria-label={`${title} player`}>
