@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
 import SpaceInvaders from './SpaceInvaders'
 import FocusTimer from './FocusTimer'
+import './FocusTimer.css'
 import 'react-calendar/dist/Calendar.css'
 import './App.css'
 
