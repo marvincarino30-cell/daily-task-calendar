@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
 import SpaceInvaders from './SpaceInvaders'
 import FocusTimer from './FocusTimer'
-import EntertainmentCorner from './EntertainmentCorner'
 import './FocusTimer.css'
 import 'react-calendar/dist/Calendar.css'
 import './App.css'
@@ -339,7 +338,6 @@ function App() {
         <div className="progress-track" role="progressbar" aria-label="Daily task completion" aria-valuenow={completionRate} aria-valuemin={0} aria-valuemax={100}><span style={{ width: completionRate + "%" }} /></div>
       </section>
 
-      <div className="dashboard-with-entertainment">
       <main className="dashboard">
         <section className="card alarm-card">
           <h2>Alarm Clock</h2>
@@ -470,8 +468,6 @@ function App() {
           )}
         </section>
       </main>
-      <EntertainmentCorner />
-      </div>
 
       <section className="card focus-timer-card"><h2>Focus Timer</h2><p className="section-description">Set aside uninterrupted time for your most important work.</p><FocusTimer /></section>
 
