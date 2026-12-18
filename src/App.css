@@ -425,3 +425,59 @@
 
 /* Space Invaders reward game */
 .space-invaders{margin-top:22px;padding:18px;border:1px solid #1e3a5f;border-radius:12px;background:#0b1224;color:#e2e8f0;overflow:hidden}.space-game-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:14px}.space-kicker{font-size:10px;letter-spacing:.16em;color:#67e8f9;font-weight:800}.space-game-heading h3{font-family:monospace;letter-spacing:.12em;color:#a3e635;margin:5px 0 0;font-size:clamp(19px,3vw,26px)}.space-stats{display:flex;gap:14px;flex-wrap:wrap;font:11px monospace;color:#94a3b8}.space-stats b{color:#fef08a;font-size:14px;margin-left:3px}.space-screen{position:relative;width:100%;background:#050b1c;border:1px solid #334155;border-radius:8px;overflow:hidden}.space-screen canvas{display:block;width:100%;height:auto;aspect-ratio:12/7;outline:none;touch-action:pan-y}.space-overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px;background:rgba(3,8,22,.76);font-family:monospace}.space-overlay strong{font-size:clamp(22px,4vw,34px);letter-spacing:.12em;color:#a3e635}.space-overlay span{font-size:13px;color:#cbd5e1}.space-overlay button,.space-actions button,.space-movement button{border:1px solid #38bdf8;background:#102c4a;color:#e0f2fe;border-radius:7px;padding:10px 16px;font-weight:800;cursor:pointer}.space-overlay button:hover,.space-actions button:hover,.space-movement button:hover{background:#164e75}.space-controls{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px}.space-movement,.space-actions{display:flex;gap:8px}.space-movement button{min-width:48px;touch-action:none}.space-movement .space-fire{background:#713f12;border-color:#fbbf24;color:#fef3c7;min-width:68px}.space-instructions{font-size:12px;color:#94a3b8;margin:12px 0 0}@media(max-width:560px){.space-invaders{padding:12px}.space-controls{align-items:stretch}.space-movement,.space-actions{flex:1}.space-movement button,.space-actions button{flex:1;padding:12px 8px}.space-stats{gap:9px}.space-overlay span{font-size:11px}}
+
+
+/* Productivity dashboard refresh */
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1e293b;background:#f4f7fb;font-synthesis:none;text-rendering:optimizeLegibility}
+body{margin:0;background:#f4f7fb}
+.app{max-width:1360px;padding:34px clamp(16px,3vw,42px) 56px}
+.app-header{background:linear-gradient(120deg,#eef4ff 0%,#f8fbff 68%,#e8f1ff 100%);border:1px solid #dce7f7;border-radius:22px;padding:26px 30px;margin-bottom:24px;box-shadow:0 10px 30px rgba(31,55,90,.06)}
+.header-copy h1{font-size:clamp(27px,3vw,38px);letter-spacing:-.035em;margin:0 0 10px}
+.header-copy p{margin:0;color:#64748b}
+.photo-card{box-shadow:0 8px 24px rgba(31,55,90,.07)}
+.clock-grid{gap:18px;margin-bottom:18px}
+.clock-card{border-radius:18px;padding:25px;background:linear-gradient(135deg,#243b63,#31578a);box-shadow:0 10px 24px rgba(36,59,99,.14)}
+.dashboard{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border-radius:18px;padding:24px;border-color:#e5ebf3;box-shadow:0 7px 22px rgba(31,55,90,.045)}
+.card h2{font-size:21px;letter-spacing:-.02em;margin-bottom:16px}
+.input-row{gap:9px}
+.input-row input,.input-row select{min-width:0;border:1px solid #d6dfeb;border-radius:9px;padding:11px 12px;font:inherit;background:#fff}
+.input-row button,.photo-button,.alarm-controls button{border-radius:9px;background:#315f9d;transition:background .18s ease,transform .18s ease}
+.input-row button:hover,.photo-button:hover,.alarm-controls button:hover{background:#244b7d;transform:translateY(-1px)}
+.task-list li,.event-list li{padding:14px 0}
+.task-list label{flex:1}
+.task-list label>span{display:flex;flex-direction:column;gap:5px}
+.task-priority{width:max-content;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:650;text-decoration:none}
+.priority-high{background:#fee2e2;color:#b91c1c}.priority-medium{background:#fef3c7;color:#92400e}.priority-low{background:#dcfce7;color:#166534}
+.productivity-overview{background:white;border:1px solid #e2eaf4;border-radius:18px;padding:22px 24px;margin:0 0 18px;box-shadow:0 7px 22px rgba(31,55,90,.045)}
+.overview-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.overview-heading h2{font-size:21px;color:#243b63;margin:5px 0 0}
+.section-eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;color:#6681a6}
+.completion-pill{background:#eaf2ff;color:#315f9d;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}
+.overview-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.overview-stats div{background:#f7f9fc;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:3px}
+.overview-stats strong{font-size:25px;color:#243b63;font-variant-numeric:tabular-nums}
+.overview-stats span{font-size:12px;color:#64748b}
+.progress-track{height:7px;background:#e8eef6;border-radius:20px;overflow:hidden;margin-top:17px}
+.progress-track span{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#38bdf8);border-radius:20px;transition:width .25s ease}
+.section-description{color:#64748b;font-size:13px;line-height:1.5;margin:-8px 0 18px}
+.focus-timer-card,.notes-card{margin-top:18px}
+.upcoming-holiday{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 18px;margin:0 0 22px;border:1px solid #dce8f7;border-radius:13px;background:#f5f9ff}
+.upcoming-holiday div{display:flex;flex-direction:column;gap:4px}
+.upcoming-holiday strong{color:#243b63}.upcoming-holiday span:last-child{font-size:12px;color:#64748b}
+.upcoming-holiday>b{font-size:19px;color:#315f9d;white-space:nowrap}
+.notes-list{list-style:none;padding:0;margin:0}
+.notes-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #e8edf4}
+.notes-list li>span{overflow-wrap:anywhere;flex:1}
+.note-actions,.note-edit-row{display:flex;align-items:center;gap:7px}
+.note-edit-row{flex:1}.note-edit-row input{flex:1;min-width:0;padding:9px;border:1px solid #cbd5e1;border-radius:8px}
+.note-actions button,.note-edit-row button{white-space:nowrap}
+.text-button{border:0;background:transparent;color:#315f9d;font-weight:650;cursor:pointer;padding:7px}
+.notes-list .delete-button{font-size:12px}
+.holidays-card{margin-top:18px}
+.holidays-section-heading{font-size:clamp(25px,3vw,34px);letter-spacing:-.03em}
+.holiday-country{background:#fbfcfe;border:1px solid #edf1f6;border-radius:14px;padding:16px}
+.holiday-list li{gap:8px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+@media(max-width:900px){.dashboard{grid-template-columns:1fr}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.app{padding:14px 12px 36px}.app-header{padding:19px 16px;border-radius:16px}.clock-grid{grid-template-columns:1fr;gap:12px}.clock-card{padding:20px 16px}.card,.productivity-overview{padding:18px;border-radius:15px}.overview-heading{align-items:flex-start;flex-direction:column}.overview-stats{gap:8px}.overview-stats div{padding:11px}.upcoming-holiday{align-items:flex-start;padding:13px}.upcoming-holiday>b{font-size:16px}.holiday-columns{grid-template-columns:1fr}.notes-list li{align-items:flex-start;flex-direction:column}.note-actions{align-self:flex-end}.task-entry-row{flex-wrap:wrap}.task-entry-row input{flex:1 1 100%}.task-entry-row select{flex:1}.task-entry-row button{flex:1}.focus-timer{grid-template-columns:1fr}.focus-timer select{width:100%}}
