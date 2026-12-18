@@ -8,17 +8,14 @@ function FocusTimer() {
   useEffect(() => {
     if (!running) return
     const interval = window.setInterval(() => {
-      setSecondsLeft((remaining) => {
-        if (remaining <= 1) {
-          window.clearInterval(interval)
-          setRunning(false)
-          return 0
-        }
-        return remaining - 1
-      })
+      setSecondsLeft((remaining) => Math.max(0, remaining - 1))
     }, 1000)
     return () => window.clearInterval(interval)
   }, [running])
+
+  useEffect(() => {
+    if (secondsLeft === 0) setRunning(false)
+  }, [secondsLeft])
 
   function reset() {
     setRunning(false)
@@ -34,10 +31,10 @@ function FocusTimer() {
     <div className="timer-display" role="timer">{display}</div>
     <p className="timer-status" role="status">{secondsLeft === 0 ? 'Session complete. Great work!' : running ? 'Stay focused. You’ve got this.' : 'Ready when you are.'}</p>
     <div className="timer-actions">
-      <button onClick={() => { if (secondsLeft === 0) setSecondsLeft(minutes * 60); setRunning(true) }} disabled={running || secondsLeft === 0}>Start</button>
+      <button onClick={() => setRunning(true)} disabled={running || secondsLeft === 0}>Start</button>
       <button className="secondary-button" onClick={() => setRunning(false)} disabled={!running}>Pause</button>
       <button className="secondary-button" onClick={reset}>Reset</button>
-      {secondsLeft === 0 && <button className="secondary-button" onClick={() => { setSecondsLeft(minutes * 60); setRunning(false) }}>New Session</button>}
+      {secondsLeft === 0 && <button className="secondary-button" onClick={reset}>New Session</button>}
     </div>
   </div>
 }
