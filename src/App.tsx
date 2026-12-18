@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
 import SpaceInvaders from './SpaceInvaders'
+import FocusTimer from './FocusTimer'
 import 'react-calendar/dist/Calendar.css'
 import './App.css'
 
@@ -9,7 +10,10 @@ type Task = {
   id: number
   text: string
   completed: boolean
+  priority?: 'High' | 'Medium' | 'Low'
 }
+
+type QuickNote = { id: number; text: string }
 
 type CalendarEvent = {
   id: number
@@ -85,6 +89,11 @@ function App() {
   })
 
   const [newTask, setNewTask] = useState('')
+  const [newTaskPriority, setNewTaskPriority] = useState<'High' | 'Medium' | 'Low'>('Medium')
+  const [notes, setNotes] = useState<QuickNote[]>(() => JSON.parse(localStorage.getItem('quickNotes') || '[]'))
+  const [newNote, setNewNote] = useState('')
+  const [editingNoteId, setEditingNoteId] = useState<number | null>(null)
+  const [editingNoteText, setEditingNoteText] = useState('')
   const [newEvent, setNewEvent] = useState('')
   const [selectedDate, setSelectedDate] = useState(new Date())
   const [currentTime, setCurrentTime] = useState(new Date())
@@ -196,6 +205,10 @@ function App() {
     localStorage.setItem('calendarEvents', JSON.stringify(events))
   }, [events])
 
+  useEffect(() => {
+    localStorage.setItem('quickNotes', JSON.stringify(notes))
+  }, [notes])
+
   function addTask() {
     if (!newTask.trim()) return
 
@@ -205,10 +218,12 @@ function App() {
         id: Date.now(),
         text: newTask.trim(),
         completed: false,
+        priority: newTaskPriority,
       },
     ])
 
     setNewTask('')
+    setNewTaskPriority('Medium')
   }
 
   function addEvent() {
@@ -227,6 +242,16 @@ function App() {
   }
 
   const selectedEvents = events.filter((event) => event.date === date)
+  const completedTasks = tasks.filter((task) => task.completed).length
+  const pendingTasks = tasks.length - completedTasks
+  const completionRate = tasks.length ? Math.round((completedTasks / tasks.length) * 100) : 0
+  const upcomingHoliday = [...philippinesHolidays.map((holiday) => ({ ...holiday, country: 'Philippines' })), ...unitedStatesHolidays.map((holiday) => ({ ...holiday, country: 'United States' }))].filter((holiday) => new Date(holiday.date + 'T00:00:00').getTime() >= new Date(new Date().toDateString()).getTime()).sort((x, y) => x.date.localeCompare(y.date))[0]
+  const daysUntilHoliday = upcomingHoliday ? Math.ceil((new Date(upcomingHoliday.date + 'T00:00:00').getTime() - new Date(new Date().toDateString()).getTime()) / 86400000) : null
+  function addNote() {
+    if (!newNote.trim()) return
+    setNotes([...notes, { id: Date.now(), text: newNote.trim() }])
+    setNewNote('')
+  }
 
   return (
     <div className="app">
@@ -306,6 +331,12 @@ function App() {
         </div>
       </section>
 
+<section className="productivity-overview" aria-label="Productivity overview">
+        <div className="overview-heading"><div><span className="section-eyebrow">YOUR DAY AT A GLANCE</span><h2>Productivity Overview</h2></div><span className="completion-pill">{completionRate}% complete</span></div>
+        <div className="overview-stats"><div><strong>{tasks.length}</strong><span>Total tasks</span></div><div><strong>{completedTasks}</strong><span>Completed</span></div><div><strong>{pendingTasks}</strong><span>Pending</span></div><div><strong>{events.length}</strong><span>Calendar events</span></div></div>
+        <div className="progress-track" role="progressbar" aria-label="Daily task completion" aria-valuenow={completionRate} aria-valuemin={0} aria-valuemax={100}><span style={{ width: completionRate + "%" }} /></div>
+      </section>
+
       <main className="dashboard">
         <section className="card alarm-card">
           <h2>Alarm Clock</h2>
@@ -342,13 +373,14 @@ function App() {
         <section className="card">
           <h2>My Daily Tasks</h2>
 
-          <div className="input-row">
+          <div className="input-row task-entry-row">
             <input
               value={newTask}
               onChange={(e) => setNewTask(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && addTask()}
               placeholder="Enter a task..."
             />
+            <select aria-label="Task priority" value={newTaskPriority} onChange={(event) => setNewTaskPriority(event.target.value as "High" | "Medium" | "Low")}><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select>
             <button onClick={addTask}>Add Task</button>
           </div>
 
@@ -372,9 +404,7 @@ function App() {
                         )
                       }
                     />
-                    <span className={task.completed ? 'completed' : ''}>
-                      {task.text}
-                    </span>
+                    <span className={task.completed ? 'completed' : ''}>{task.text}<small className={"task-priority priority-" + (task.priority || "Medium").toLowerCase()}>{task.priority || "Medium"} priority</small></span>
                   </label>
 
                   <button
@@ -438,11 +468,14 @@ function App() {
         </section>
       </main>
 
+      <section className="card focus-timer-card"><h2>Focus Timer</h2><p className="section-description">Set aside uninterrupted time for your most important work.</p><FocusTimer /></section>
+
+      <section className="card notes-card"><h2>Quick Notes</h2><p className="section-description">Keep useful reminders and ideas close at hand. Notes are saved in this browser.</p><div className="input-row"><input value={newNote} onChange={(event) => setNewNote(event.target.value)} onKeyDown={(event) => event.key === "Enter" && addNote()} placeholder="Write a quick note..." /><button onClick={addNote}>Add Note</button></div>{notes.length === 0 ? <p className="empty">No notes yet. Add a reminder or idea.</p> : <ul className="notes-list">{notes.map((note) => <li key={note.id}>{editingNoteId === note.id ? <div className="note-edit-row"><input value={editingNoteText} onChange={(event) => setEditingNoteText(event.target.value)} /><button onClick={() => { setNotes(notes.map((item) => item.id === note.id ? { ...item, text: editingNoteText.trim() || item.text } : item)); setEditingNoteId(null) }}>Save</button></div> : <span>{note.text}</span>}<div className="note-actions">{editingNoteId === note.id ? <button className="text-button" onClick={() => setEditingNoteId(null)}>Cancel</button> : <button className="text-button" onClick={() => { setEditingNoteId(note.id); setEditingNoteText(note.text) }}>Edit</button>}<button className="delete-button" onClick={() => setNotes(notes.filter((item) => item.id !== note.id))}>Delete</button></div></li>)}</ul>}</section>
+
       <section className="card holidays-card" aria-labelledby="holidays-heading">
         <h2 id="holidays-heading" className="holidays-section-heading">2027 Public Holidays</h2>
-        <p className="holidays-intro">
-          Official Philippine holidays and United States federal holidays for planning your year.
-        </p>
+        <p className="holidays-intro">Official Philippine holidays and United States federal holidays for planning your year.</p>
+        {upcomingHoliday && <div className="upcoming-holiday"><div><span className="section-eyebrow">UP NEXT · {upcomingHoliday.country}</span><strong>{upcomingHoliday.name}</strong><span>{formatHolidayDate(upcomingHoliday.date)}</span></div><b>{daysUntilHoliday === 0 ? "Today" : daysUntilHoliday + " days"}</b></div>}
 
         <div className="holiday-columns">
           <div className="holiday-country">
