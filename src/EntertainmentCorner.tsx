@@ -18,6 +18,18 @@ function spotifyEmbed(value: string) {
   } catch { return '' }
 }
 
+function selectedExternalUrl(embedUrl: string, isSpotify: boolean) {
+  if (isSpotify) return embedUrl.replace('/embed/', '/')
+  try {
+    const url = new URL(embedUrl)
+    const playlistId = url.searchParams.get('list')
+    const videoId = url.pathname.split('/').filter(Boolean).pop()
+    if (videoId === 'videoseries' && playlistId) return 'https://www.youtube.com/playlist?list=' + encodeURIComponent(playlistId)
+    if (videoId) return 'https://www.youtube.com/watch?v=' + encodeURIComponent(videoId) + (playlistId ? '&list=' + encodeURIComponent(playlistId) : '')
+  } catch { /* Keep the player usable if a malformed URL is encountered. */ }
+  return 'https://www.youtube.com/'
+}
+
 function youtubeEmbed(value: string) {
   try {
     const url = new URL(value.trim())
@@ -81,7 +93,7 @@ function PlayerCard({ kind }: { kind: PlayerKind }) {
         <iframe src={embedUrl} title={`${title} embedded player`} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture; web-share" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />
       </div> : <p className="entertainment-hint">{isSpotify ? 'Load a song, playlist, album, or podcast to play it here.' : 'Load a video or playlist to watch it here.'}</p>}
       <a className={`entertainment-open-link ${brand}-open`} href={openUrl} target="_blank" rel="noopener noreferrer">Open {title} in a new tab ↗</a>
-      {embedUrl && <a className="entertainment-secondary-link" href={embedUrl.replace('/embed/', '/')} target="_blank" rel="noopener noreferrer">Open selected link ↗</a>}
+      {embedUrl && <><a className="entertainment-secondary-link" href={selectedExternalUrl(embedUrl, isSpotify)} target="_blank" rel="noopener noreferrer">Open selected link ↗</a>{!isSpotify && <p className="entertainment-hint">If a video does not allow embedding, open the selected link on YouTube.</p>}</>}
     </>}
   </section>
 }
