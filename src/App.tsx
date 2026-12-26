@@ -98,6 +98,10 @@ function App() {
   const [newEvent, setNewEvent] = useState('')
   const [selectedDate, setSelectedDate] = useState(new Date())
   const [currentTime, setCurrentTime] = useState(new Date())
+  const [worldClockLocation, setWorldClockLocation] = useState<'manila' | 'cincinnati'>(() => {
+    const saved = localStorage.getItem('worldClockLocation')
+    return saved === 'cincinnati' ? 'cincinnati' : 'manila'
+  })
   const [alarmTime, setAlarmTime] = useState(() => localStorage.getItem('dailyAlarmTime') || '07:00')
   const [alarmEnabled, setAlarmEnabled] = useState(() => localStorage.getItem('dailyAlarmEnabled') === 'true')
   const [alarmRinging, setAlarmRinging] = useState(false)
@@ -284,13 +288,31 @@ function App() {
         </section>
       </header>
 
-      <section className="clock-grid" aria-label="World clocks">
-        <div className="clock-card">
-          <p className="clock-location">Philippines</p>
-          <h2>Manila</h2>
+      <section className="clock-grid" aria-label="World clock">
+        <div className="clock-card world-clock-card">
+          <div className="world-clock-topline">
+            <p className="clock-location">WORLD CLOCK</p>
+            <label className="world-clock-selector">
+              <span className="visually-hidden">Select world clock location</span>
+              <select
+                aria-label="Select world clock location"
+                value={worldClockLocation}
+                onChange={(event) => {
+                  const location = event.target.value as 'manila' | 'cincinnati'
+                  setWorldClockLocation(location)
+                  localStorage.setItem('worldClockLocation', location)
+                }}
+              >
+                <option value="manila">Manila, Philippines</option>
+                <option value="cincinnati">Cincinnati, Ohio, USA</option>
+              </select>
+            </label>
+          </div>
+          <p className="clock-location">{worldClockLocation === 'manila' ? 'Philippines' : 'United States'}</p>
+          <h2>{worldClockLocation === 'manila' ? 'Manila' : 'Cincinnati, Ohio'}</h2>
           <p className="clock-time">
-            {new Intl.DateTimeFormat('en-PH', {
-              timeZone: 'Asia/Manila',
+            {new Intl.DateTimeFormat(worldClockLocation === 'manila' ? 'en-PH' : 'en-US', {
+              timeZone: worldClockLocation === 'manila' ? 'Asia/Manila' : 'America/New_York',
               hour: '2-digit',
               minute: '2-digit',
               second: '2-digit',
@@ -298,31 +320,8 @@ function App() {
             }).format(currentTime)}
           </p>
           <p className="clock-date">
-            {new Intl.DateTimeFormat('en-PH', {
-              timeZone: 'Asia/Manila',
-              weekday: 'long',
-              year: 'numeric',
-              month: 'long',
-              day: 'numeric',
-            }).format(currentTime)}
-          </p>
-        </div>
-
-        <div className="clock-card">
-          <p className="clock-location">United States</p>
-          <h2>Cincinnati, Ohio</h2>
-          <p className="clock-time">
-            {new Intl.DateTimeFormat('en-US', {
-              timeZone: 'America/New_York',
-              hour: '2-digit',
-              minute: '2-digit',
-              second: '2-digit',
-              hour12: true,
-            }).format(currentTime)}
-          </p>
-          <p className="clock-date">
-            {new Intl.DateTimeFormat('en-US', {
-              timeZone: 'America/New_York',
+            {new Intl.DateTimeFormat(worldClockLocation === 'manila' ? 'en-PH' : 'en-US', {
+              timeZone: worldClockLocation === 'manila' ? 'Asia/Manila' : 'America/New_York',
               weekday: 'long',
               year: 'numeric',
               month: 'long',
