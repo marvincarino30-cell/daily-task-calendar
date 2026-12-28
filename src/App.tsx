@@ -2,8 +2,6 @@
 import { useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
 import SpaceInvaders from './SpaceInvaders'
-import FocusTimer from './FocusTimer'
-import './FocusTimer.css'
 import 'react-calendar/dist/Calendar.css'
 import './App.css'
 
@@ -70,15 +68,6 @@ const unitedStatesHolidays: Holiday[] = [
   { date: '2027-11-25', name: 'Thanksgiving Day', category: 'Federal holiday' },
   { date: '2027-12-24', name: 'Christmas Day (observed)', category: 'Federal holiday' },
 ]
-
-function formatHolidayDate(date: string) {
-  return new Date(`${date}T00:00:00`).toLocaleDateString('en-US', {
-    weekday: 'short',
-    month: 'short',
-    day: 'numeric',
-    year: 'numeric',
-  })
-}
 
 function App() {
   const [tasks, setTasks] = useState<Task[]>(() => {
@@ -247,11 +236,10 @@ function App() {
   }
 
   const selectedEvents = events.filter((event) => event.date === date)
+  const selectedHolidays = [...philippinesHolidays.map((holiday) => ({ ...holiday, country: 'Philippines' })), ...unitedStatesHolidays.map((holiday) => ({ ...holiday, country: 'United States' }))].filter((holiday) => holiday.date === date)
   const completedTasks = tasks.filter((task) => task.completed).length
   const pendingTasks = tasks.length - completedTasks
   const completionRate = tasks.length ? Math.round((completedTasks / tasks.length) * 100) : 0
-  const upcomingHoliday = [...philippinesHolidays.map((holiday) => ({ ...holiday, country: 'Philippines' })), ...unitedStatesHolidays.map((holiday) => ({ ...holiday, country: 'United States' }))].filter((holiday) => new Date(holiday.date + 'T00:00:00').getTime() >= new Date(new Date().toDateString()).getTime()).sort((x, y) => x.date.localeCompare(y.date))[0]
-  const daysUntilHoliday = upcomingHoliday ? Math.ceil((new Date(upcomingHoliday.date + 'T00:00:00').getTime() - new Date(new Date().toDateString()).getTime()) / 86400000) : null
   function addNote() {
     if (!newNote.trim()) return
     setNotes([...notes, { id: Date.now(), text: newNote.trim() }])
@@ -430,11 +418,44 @@ function App() {
             onChange={(value) => {
               if (value instanceof Date) setSelectedDate(value)
             }}
+            tileClassName={({ date: tileDate, view }) => {
+              if (view !== 'month') return null
+              const tileKey = getDateKey(tileDate)
+              return [...philippinesHolidays, ...unitedStatesHolidays].some((holiday) => holiday.date === tileKey) ? 'holiday-date' : null
+            }}
+            tileContent={({ date: tileDate, view }) => {
+              if (view !== 'month') return null
+              const tileKey = getDateKey(tileDate)
+              const tileHolidays = [
+                ...philippinesHolidays.map((holiday) => ({ ...holiday, countryCode: 'PH' })),
+                ...unitedStatesHolidays.map((holiday) => ({ ...holiday, countryCode: 'US' })),
+              ].filter((holiday) => holiday.date === tileKey)
+              if (!tileHolidays.length) return null
+              return (
+                <div className="calendar-holiday-labels">
+                  {tileHolidays.map((holiday) => (
+                    <span key={holiday.countryCode + holiday.name} title={`${holiday.countryCode === 'PH' ? 'Philippines' : 'United States'}: ${holiday.name}`}>
+                      {holiday.countryCode} · {holiday.name}
+                    </span>
+                  ))}
+                </div>
+              )
+            }}
           />
 
-          <h3>
-            Events for {selectedDate.toLocaleDateString()}
-          </h3>
+          {selectedHolidays.length > 0 && (
+            <div className="selected-holidays" aria-label="Public holidays on selected date">
+              <h3>Public Holidays</h3>
+              {selectedHolidays.map((holiday) => (
+                <div className="selected-holiday" key={holiday.country + holiday.name}>
+                  <strong>{holiday.name}</strong>
+                  <span>{holiday.country} · {holiday.category}</span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <h3>Events for {selectedDate.toLocaleDateString()}</h3>
 
           <div className="input-row">
             <input
@@ -468,61 +489,8 @@ function App() {
         </section>
       </main>
 
-      <section className="card focus-timer-card"><h2>Focus Timer</h2><p className="section-description">Set aside uninterrupted time for your most important work.</p><FocusTimer /></section>
-
       <section className="card notes-card"><h2>Quick Notes</h2><p className="section-description">Keep useful reminders and ideas close at hand. Notes are saved in this browser.</p><div className="input-row"><input value={newNote} onChange={(event) => setNewNote(event.target.value)} onKeyDown={(event) => event.key === "Enter" && addNote()} placeholder="Write a quick note..." /><button onClick={addNote}>Add Note</button></div>{notes.length === 0 ? <p className="empty">No notes yet. Add a reminder or idea.</p> : <ul className="notes-list">{notes.map((note) => <li key={note.id}>{editingNoteId === note.id ? <div className="note-edit-row"><input value={editingNoteText} onChange={(event) => setEditingNoteText(event.target.value)} /><button onClick={() => { setNotes(notes.map((item) => item.id === note.id ? { ...item, text: editingNoteText.trim() || item.text } : item)); setEditingNoteId(null) }}>Save</button></div> : <span>{note.text}</span>}<div className="note-actions">{editingNoteId === note.id ? <button className="text-button" onClick={() => setEditingNoteId(null)}>Cancel</button> : <button className="text-button" onClick={() => { setEditingNoteId(note.id); setEditingNoteText(note.text) }}>Edit</button>}<button className="delete-button" onClick={() => setNotes(notes.filter((item) => item.id !== note.id))}>Delete</button></div></li>)}</ul>}</section>
 
-      <section className="card holidays-card" aria-labelledby="holidays-heading">
-        <h2 id="holidays-heading" className="holidays-section-heading">2027 Public Holidays</h2>
-        <p className="holidays-intro">Official Philippine holidays and United States federal holidays for planning your year.</p>
-        {upcomingHoliday && <div className="upcoming-holiday"><div><span className="section-eyebrow">UP NEXT · {upcomingHoliday.country}</span><strong>{upcomingHoliday.name}</strong><span>{formatHolidayDate(upcomingHoliday.date)}</span></div><b>{daysUntilHoliday === 0 ? "Today" : daysUntilHoliday + " days"}</b></div>}
-
-        <div className="holiday-columns">
-          <div className="holiday-country">
-            <h3>🇵🇭 Philippines</h3>
-            <ul className="holiday-list">
-              {philippinesHolidays.map((holiday) => (
-                <li key={holiday.date + holiday.name}>
-                  <div>
-                    <strong>{holiday.name}</strong>
-                    <span>{formatHolidayDate(holiday.date)}</span>
-                  </div>
-                  <small className={holiday.category === 'Regular holiday' ? 'holiday-type regular' : holiday.category === 'Special working day' ? 'holiday-type working' : 'holiday-type'}>
-                    {holiday.category}
-                  </small>
-                </li>
-              ))}
-            </ul>
-            <p className="holiday-note">
-              Eid'l Fitr and Eid'l Adha are not included yet; their dates will be added after separate government proclamations.
-            </p>
-            <a href="https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html" target="_blank" rel="noreferrer">
-              Philippine Proclamation No. 1427
-            </a>
-          </div>
-
-          <div className="holiday-country">
-            <h3>🇺🇸 United States</h3>
-            <ul className="holiday-list">
-              {unitedStatesHolidays.map((holiday) => (
-                <li key={holiday.date + holiday.name}>
-                  <div>
-                    <strong>{holiday.name}</strong>
-                    <span>{formatHolidayDate(holiday.date)}</span>
-                  </div>
-                  <small className="holiday-type">{holiday.category}</small>
-                </li>
-              ))}
-            </ul>
-            <p className="holiday-note">
-              Dates shown follow the U.S. federal employee holiday schedule. State and employer holidays may differ.
-            </p>
-            <a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noreferrer">
-              U.S. Office of Personnel Management holiday schedule
-            </a>
-          </div>
-        </div>
-      </section>
     </div>
   )
 }
