@@ -1,7 +1,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import Calendar from 'react-calendar'
-import SpaceInvaders from './SpaceInvaders'
+import GameHub from './GameHub'
 import 'react-calendar/dist/Calendar.css'
 import './App.css'
 
@@ -400,7 +400,6 @@ function App() {
               ))}
             </ul>
           )}
-          {tasks.every((task) => task.completed) && <SpaceInvaders />}
         </section>
 
         <section className="card">
@@ -481,6 +480,8 @@ function App() {
           )}
         </section>
       </main>
+
+      <GameHub />
 
       <section className="card notes-card"><h2>Quick Notes</h2><p className="section-description">Keep useful reminders and ideas close at hand. Notes are saved in this browser.</p><div className="input-row"><input value={newNote} onChange={(event) => setNewNote(event.target.value)} onKeyDown={(event) => event.key === "Enter" && addNote()} placeholder="Write a quick note..." /><button onClick={addNote}>Add Note</button></div>{notes.length === 0 ? <p className="empty">No notes yet. Add a reminder or idea.</p> : <ul className="notes-list">{notes.map((note) => <li key={note.id}>{editingNoteId === note.id ? <div className="note-edit-row"><input value={editingNoteText} onChange={(event) => setEditingNoteText(event.target.value)} /><button onClick={() => { setNotes(notes.map((item) => item.id === note.id ? { ...item, text: editingNoteText.trim() || item.text } : item)); setEditingNoteId(null) }}>Save</button></div> : <span>{note.text}</span>}<div className="note-actions">{editingNoteId === note.id ? <button className="text-button" onClick={() => setEditingNoteId(null)}>Cancel</button> : <button className="text-button" onClick={() => { setEditingNoteId(note.id); setEditingNoteText(note.text) }}>Edit</button>}<button className="delete-button" onClick={() => setNotes(notes.filter((item) => item.id !== note.id))}>Delete</button></div></li>)}</ul>}</section>
 
