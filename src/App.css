@@ -511,10 +511,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 
 /* Public holidays displayed directly in calendar dates */
 .react-calendar__tile.holiday-date abbr { color: #15803d; font-weight: 800; }
-.react-calendar__tile--active.holiday-date abbr { color: #ffffff; }
+.react-calendar__tile--active.holiday-date { background: #dcfce7 !important; color: #166534 !important; }
+.react-calendar__tile--active.holiday-date abbr { color: #166534; }
 .calendar-holiday-labels { display:flex; flex-direction:column; gap:2px; margin-top:4px; text-align:left; overflow:hidden; }
 .calendar-holiday-labels span { display:block; color:#15803d; font-size:9px; line-height:1.15; font-weight:700; overflow-wrap:anywhere; }
-.react-calendar__tile--active .calendar-holiday-labels span { color:#ffffff; }
+.react-calendar__tile--active .calendar-holiday-labels span { color:#166534; }
 .selected-holidays { margin:18px 0; padding:14px 16px; border:1px solid #bbf7d0; border-radius:12px; background:#f0fdf4; }
 .selected-holidays h3 { margin:0 0 10px; color:#166534; }
 .selected-holiday { display:flex; flex-direction:column; gap:3px; padding:8px 0; border-bottom:1px solid #dcfce7; }
