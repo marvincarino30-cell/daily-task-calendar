@@ -507,3 +507,18 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   .world-clock-topline { align-items: stretch; flex-direction: column; gap: 10px; }
   .world-clock-selector, .world-clock-selector select { width: 100%; min-width: 0; box-sizing: border-box; }
 }
+
+
+/* Public holidays displayed directly in calendar dates */
+.react-calendar__tile.holiday-date abbr { color: #15803d; font-weight: 800; }
+.react-calendar__tile--active.holiday-date abbr { color: #ffffff; }
+.calendar-holiday-labels { display:flex; flex-direction:column; gap:2px; margin-top:4px; text-align:left; overflow:hidden; }
+.calendar-holiday-labels span { display:block; color:#15803d; font-size:9px; line-height:1.15; font-weight:700; overflow-wrap:anywhere; }
+.react-calendar__tile--active .calendar-holiday-labels span { color:#ffffff; }
+.selected-holidays { margin:18px 0; padding:14px 16px; border:1px solid #bbf7d0; border-radius:12px; background:#f0fdf4; }
+.selected-holidays h3 { margin:0 0 10px; color:#166534; }
+.selected-holiday { display:flex; flex-direction:column; gap:3px; padding:8px 0; border-bottom:1px solid #dcfce7; }
+.selected-holiday:last-child { border-bottom:0; }
+.selected-holiday strong { color:#166534; font-size:14px; }
+.selected-holiday span { color:#4b5563; font-size:12px; }
+@media (max-width:600px) { .calendar-holiday-labels span { font-size:8px; } .react-calendar__tile { padding:8px 2px; } }
