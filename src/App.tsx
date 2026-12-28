@@ -443,6 +443,13 @@ function App() {
             }}
           />
 
+          <p className="holiday-source-note">
+            Holiday dates include the published 2027 Philippine holiday schedule and U.S. federal holidays.
+            Eid’l Fitr and Eid’l Adha will be added when officially proclaimed. Sources:
+            {' '}<a href="https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html" target="_blank" rel="noreferrer">Philippine Proclamation No. 1427</a>
+            {' '}and{' '}<a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noreferrer">U.S. Office of Personnel Management</a>.
+          </p>
+
           {selectedHolidays.length > 0 && (
             <div className="selected-holidays" aria-label="Public holidays on selected date">
               <h3>Public Holidays</h3>
