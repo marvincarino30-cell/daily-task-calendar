@@ -449,17 +449,6 @@ body{margin:0;background:#f4f7fb}
 .task-list label>span{display:flex;flex-direction:column;gap:5px}
 .task-priority{width:max-content;border-radius:20px;padding:3px 8px;font-size:11px;font-weight:650;text-decoration:none}
 .priority-high{background:#fee2e2;color:#b91c1c}.priority-medium{background:#fef3c7;color:#92400e}.priority-low{background:#dcfce7;color:#166534}
-.productivity-overview{background:white;border:1px solid #e2eaf4;border-radius:18px;padding:22px 24px;margin:0 0 18px;box-shadow:0 7px 22px rgba(31,55,90,.045)}
-.overview-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
-.overview-heading h2{font-size:21px;color:#243b63;margin:5px 0 0}
-.section-eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;color:#6681a6}
-.completion-pill{background:#eaf2ff;color:#315f9d;border-radius:30px;padding:7px 12px;font-size:12px;font-weight:700}
-.overview-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.overview-stats div{background:#f7f9fc;border-radius:12px;padding:13px 15px;display:flex;flex-direction:column;gap:3px}
-.overview-stats strong{font-size:25px;color:#243b63;font-variant-numeric:tabular-nums}
-.overview-stats span{font-size:12px;color:#64748b}
-.progress-track{height:7px;background:#e8eef6;border-radius:20px;overflow:hidden;margin-top:17px}
-.progress-track span{display:block;height:100%;background:linear-gradient(90deg,#3b82f6,#38bdf8);border-radius:20px;transition:width .25s ease}
 .section-description{color:#64748b;font-size:13px;line-height:1.5;margin:-8px 0 18px}
 .notes-card{margin-top:18px}
 .upcoming-holiday{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:16px 18px;margin:0 0 22px;border:1px solid #dce8f7;border-radius:13px;background:#f5f9ff}
@@ -479,8 +468,8 @@ body{margin:0;background:#f4f7fb}
 .holiday-country{background:#fbfcfe;border:1px solid #edf1f6;border-radius:14px;padding:16px}
 .holiday-list li{gap:8px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
-@media(max-width:900px){.dashboard{grid-template-columns:1fr}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.app{padding:14px 12px 36px}.app-header{padding:19px 16px;border-radius:16px}.clock-grid{grid-template-columns:1fr;gap:12px}.clock-card{padding:20px 16px}.card,.productivity-overview{padding:18px;border-radius:15px}.overview-heading{align-items:flex-start;flex-direction:column}.overview-stats{gap:8px}.overview-stats div{padding:11px}.upcoming-holiday{align-items:flex-start;padding:13px}.upcoming-holiday>b{font-size:16px}.holiday-columns{grid-template-columns:1fr}.notes-list li{align-items:flex-start;flex-direction:column}.note-actions{align-self:flex-end}.task-entry-row{flex-wrap:wrap}.task-entry-row input{flex:1 1 100%}.task-entry-row select{flex:1}.task-entry-row button{flex:1}.focus-timer select{width:100%}}
+@media(max-width:900px){.dashboard{grid-template-columns:1fr}}
+@media(max-width:600px){.app{padding:14px 12px 36px}.app-header{padding:19px 16px;border-radius:16px}.clock-grid{grid-template-columns:1fr;gap:12px}.clock-card{padding:20px 16px}.card{padding:18px;border-radius:15px}.overview-stats{gap:8px}.overview-stats div{padding:11px}.upcoming-holiday{align-items:flex-start;padding:13px}.upcoming-holiday>b{font-size:16px}.holiday-columns{grid-template-columns:1fr}.notes-list li{align-items:flex-start;flex-direction:column}.note-actions{align-self:flex-end}.task-entry-row{flex-wrap:wrap}.task-entry-row input{flex:1 1 100%}.task-entry-row select{flex:1}.task-entry-row button{flex:1}.focus-timer select{width:100%}}
 
 
 /* Selectable single-location world clock */

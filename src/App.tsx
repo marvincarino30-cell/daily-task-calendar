@@ -237,9 +237,6 @@ function App() {
 
   const selectedEvents = events.filter((event) => event.date === date)
   const selectedHolidays = [...philippinesHolidays.map((holiday) => ({ ...holiday, country: 'Philippines' })), ...unitedStatesHolidays.map((holiday) => ({ ...holiday, country: 'United States' }))].filter((holiday) => holiday.date === date)
-  const completedTasks = tasks.filter((task) => task.completed).length
-  const pendingTasks = tasks.length - completedTasks
-  const completionRate = tasks.length ? Math.round((completedTasks / tasks.length) * 100) : 0
   function addNote() {
     if (!newNote.trim()) return
     setNotes([...notes, { id: Date.now(), text: newNote.trim() }])
@@ -319,11 +316,7 @@ function App() {
         </div>
       </section>
 
-<section className="productivity-overview" aria-label="Productivity overview">
-        <div className="overview-heading"><div><span className="section-eyebrow">YOUR DAY AT A GLANCE</span><h2>Productivity Overview</h2></div><span className="completion-pill">{completionRate}% complete</span></div>
-        <div className="overview-stats"><div><strong>{tasks.length}</strong><span>Total tasks</span></div><div><strong>{completedTasks}</strong><span>Completed</span></div><div><strong>{pendingTasks}</strong><span>Pending</span></div><div><strong>{events.length}</strong><span>Calendar events</span></div></div>
-        <div className="progress-track" role="progressbar" aria-label="Daily task completion" aria-valuenow={completionRate} aria-valuemin={0} aria-valuemax={100}><span style={{ width: completionRate + "%" }} /></div>
-      </section>
+
 
       <main className="dashboard">
         <section className="card alarm-card">
@@ -442,13 +435,6 @@ function App() {
               )
             }}
           />
-
-          <p className="holiday-source-note">
-            Holiday dates include the published 2027 Philippine holiday schedule and U.S. federal holidays.
-            Eid’l Fitr and Eid’l Adha will be added when officially proclaimed. Sources:
-            {' '}<a href="https://lawphil.net/executive/proc/proc2026/proc_1427_2026.html" target="_blank" rel="noreferrer">Philippine Proclamation No. 1427</a>
-            {' '}and{' '}<a href="https://www.opm.gov/policy-data-oversight/pay-leave/federal-holidays/" target="_blank" rel="noreferrer">U.S. Office of Personnel Management</a>.
-          </p>
 
           {selectedHolidays.length > 0 && (
             <div className="selected-holidays" aria-label="Public holidays on selected date">
