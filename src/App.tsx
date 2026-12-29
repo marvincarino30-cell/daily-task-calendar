@@ -87,9 +87,9 @@ function App() {
   const [newEvent, setNewEvent] = useState('')
   const [selectedDate, setSelectedDate] = useState(new Date())
   const [currentTime, setCurrentTime] = useState(new Date())
-  const [worldClockLocation, setWorldClockLocation] = useState<'manila' | 'cincinnati'>(() => {
+  const [worldClockLocation, setWorldClockLocation] = useState<'manila' | 'cincinnati' | 'port-moresby'>(() => {
     const saved = localStorage.getItem('worldClockLocation')
-    return saved === 'cincinnati' ? 'cincinnati' : 'manila'
+    return saved === 'cincinnati' || saved === 'port-moresby' ? saved : 'manila'
   })
   const [alarmTime, setAlarmTime] = useState(() => localStorage.getItem('dailyAlarmTime') || '07:00')
   const [alarmEnabled, setAlarmEnabled] = useState(() => localStorage.getItem('dailyAlarmEnabled') === 'true')
@@ -283,21 +283,22 @@ function App() {
                 aria-label="Select world clock location"
                 value={worldClockLocation}
                 onChange={(event) => {
-                  const location = event.target.value as 'manila' | 'cincinnati'
+                  const location = event.target.value as 'manila' | 'cincinnati' | 'port-moresby'
                   setWorldClockLocation(location)
                   localStorage.setItem('worldClockLocation', location)
                 }}
               >
                 <option value="manila">Manila, Philippines</option>
                 <option value="cincinnati">Cincinnati, Ohio, USA</option>
+                <option value="port-moresby">Port Moresby, Papua New Guinea</option>
               </select>
             </label>
           </div>
-          <p className="clock-location">{worldClockLocation === 'manila' ? 'Philippines' : 'United States'}</p>
-          <h2>{worldClockLocation === 'manila' ? 'Manila' : 'Cincinnati, Ohio'}</h2>
+          <p className="clock-location">{worldClockLocation === 'manila' ? 'Philippines' : worldClockLocation === 'cincinnati' ? 'United States' : 'Papua New Guinea'}</p>
+          <h2>{worldClockLocation === 'manila' ? 'Manila' : worldClockLocation === 'cincinnati' ? 'Cincinnati, Ohio' : 'Port Moresby'}</h2>
           <p className="clock-time">
-            {new Intl.DateTimeFormat(worldClockLocation === 'manila' ? 'en-PH' : 'en-US', {
-              timeZone: worldClockLocation === 'manila' ? 'Asia/Manila' : 'America/New_York',
+            {new Intl.DateTimeFormat(worldClockLocation === 'manila' ? 'en-PH' : worldClockLocation === 'cincinnati' ? 'en-US' : 'en-PG', {
+              timeZone: worldClockLocation === 'manila' ? 'Asia/Manila' : worldClockLocation === 'cincinnati' ? 'America/New_York' : 'Pacific/Port_Moresby',
               hour: '2-digit',
               minute: '2-digit',
               second: '2-digit',
