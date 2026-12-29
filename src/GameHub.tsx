@@ -154,7 +154,7 @@ const chessDirs: Record<string, number[]> = { n: [-33,-31,-18,-14,14,18,31,33], 
 const onBoard = (i: number) => i >= 0 && i < 128 && (i & 0x88) === 0
 const pieceSide = (p: string) => !p || p === '.' ? 0 : p === p.toUpperCase() ? 1 : -1
 const squareName = (i: number) => 'abcdefgh'[i & 7] + (8 - (i >> 4))
-const parseChessFen = (): ChessState => ({ b: 'rnbqkbnrpppppppp................................PPPPPPPPRNBQKBNR'.split(''), t: 1, c: 15, ep: -1, half: 0, full: 1 })
+const parseChessFen = (): ChessState => { const b = Array(128).fill('.') as string[]; const rows = ['rnbqkbnr','pppppppp','........','........','........','........','PPPPPPPP','RNBQKBNR']; rows.forEach((row, r) => [...row].forEach((piece, c) => { b[r * 16 + c] = piece })); return { b, t: 1, c: 15, ep: -1, half: 0, full: 1 } }
 const inCheck = (s: ChessState, color: 1 | -1 = s.t) => {
   const king = s.b.indexOf(color === 1 ? 'K' : 'k')
   if (king < 0) return true
