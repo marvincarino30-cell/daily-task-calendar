@@ -163,7 +163,7 @@ export default function SpaceInvaders() {
   return (
     <section className="space-invaders" aria-label="Space Invaders reward game">
       <div className="space-game-heading">
-        <div><span className="space-kicker">TASKS COMPLETE · REWARD UNLOCKED</span><h3>SPACE INVADERS</h3></div>
+        <div><span className="space-kicker">ARCADE CLASSIC · DEFEND THE GALAXY</span><h3>SPACE INVADERS</h3></div>
         <div className="space-stats"><span> SCORE <b>{score}</b></span><span> BEST <b>{best}</b></span><span> LIVES <b>{'♥'.repeat(lives)}</b></span><span> WAVE <b>{wave}</b></span></div>
       </div>
       <div className="space-screen">
