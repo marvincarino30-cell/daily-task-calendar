@@ -95,7 +95,6 @@ function BasketballGame() {
   const [attempts, setAttempts] = useState(0)
   const [message, setMessage] = useState('Adjust your shot, then press Shoot!')
   const [shot, setShot] = useState(0)
-  const [result, setResult] = useState<'idle' | 'made' | 'missed'>('idle')
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -127,7 +126,6 @@ function BasketballGame() {
       const made = Math.abs(angle - 48) <= 5 && Math.abs(power - 65) <= 8
       setAttempts(v => v + 1)
       if (made) { setScore(v => v + 1); setMessage('Swish! Great shot!') } else setMessage('Missed! Adjust your angle and power.')
-      setResult(made ? 'made' : 'missed')
       const t = window.setTimeout(() => setShot(0), 900)
       return () => window.clearTimeout(t)
     }
@@ -143,7 +141,7 @@ function BasketballGame() {
       <label>Shot power: <b>{power}%</b><input type="range" min="30" max="100" value={power} onChange={e => setPower(Number(e.target.value))} /></label>
     </div>
     <p className="basketball-message" role="status">{message}</p>
-    <button disabled={shot > 0} onClick={() => { setResult('idle'); setShot(1) }}>Shoot</button>
+    <button disabled={shot > 0} onClick={() => { setShot(1) }}>Shoot</button>
     <button className="arcade-secondary" onClick={() => { setScore(0); setAttempts(0); setShot(0); setAngle(48); setPower(65); setMessage('New game! Adjust your shot, then press Shoot.') }}>New Game</button>
     <p className="arcade-help">Tip: try an angle near 48° and power near 65% for a clean shot.</p>
   </div>
